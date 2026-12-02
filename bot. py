@@ -1,12 +1,22 @@
 
 import os
-import time
 import requests
-import pandas as pd
-from datetime import datetime, timezone
+import time
 
 TOKEN = os.getenv("TELEGRAM_TOKEN")
 CHAT_ID = os.getenv("CHAT_ID")
 
-SYMBOL = "XAUUSD"
+def send_message(message):
+    url = f"https://api.telegram.org/bot{TOKEN}/sendMessage"
+    data = {
+        "chat_id": CHAT_ID,
+        "text": message
+    }
+    response = requests.post(url, data=data, timeout=15)
+    response.raise_for_status()
 
+if __name__ == "__main__":
+    if not TOKEN or not CHAT_ID:
+        raise RuntimeError("Telegram secrets are missing")
+
+    send_message("🤖 تم ربط روبوت الذهب بنجاح! بانتظار تفعيل التحليل.")
